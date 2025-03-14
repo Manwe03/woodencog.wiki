@@ -1,6 +1,6 @@
 # Welcome to the woodencog wiki!
 
-This mod also adds to proxy recipes, they work as the create recipes.
+This mod also adds to heated recipes, they work as the create recipes.
 
 * `temperature` Set item output temperature 
 * `copyheat` Enables the recipe to copy the heat of the input item (if enabled ignores temperature key)
@@ -11,97 +11,90 @@ This mod also adds to proxy recipes, they work as the create recipes.
 woodencog:heated_pressing
 ### Heated Mixing
 woodencog:heated_mixing
+### Heated Compacting
+woodencog:heated_compacting
 
 Example:
 ```Json
 {
-  "type": "woodencog:heated_pressing",
-  "ingredients": [
-    {
-        "type": "tfc:heatable",
-        "min_temp": 921,
-        "ingredient": {
-          "item": "tfc:metal/ingot/bismuth_bronze"
+    "type": "woodencog:heated_mixing",
+    "ingredients": [
+        {
+            "ingredient": {
+                "item": "tfc:metal/ingot/gold"
+            },
+            "min_temp": 1017.6,
+            "max_temp": 3000
         }
-    }
-  ],
-  "results": [
-    {
-      "item": "tfc:metal/ingot/bismuth_bronze",
-      "temperature": 500,
-      "cooling": 100,
-      "copyheat": true
-    }
-  ]
+    ],
+    "results": [
+        {
+            "fluid": "tfc:metal/gold",
+            "nbt": {},
+            "amount": 100
+        }
+    ],
+    "heatRequirement": 1017.6
 }
 ```
-## Sequenced Assembly
-This is not a new recipe type. In order copy heat through the sequence pressing should have copyheat enabled, deploying copies heat by default (no proxy recipe)
-Here is an example that shoul cover all cases.
+
 ```Json
 {
-  "type": "create:sequenced_assembly",
-  "ingredient": {
-    "type": "tfc:heatable",
-    "min_temp": 300,
-    "ingredient": {
-      "item": "gtceu:titanium_ingot"
-    }
-  },
-  "transitionalItem": {
-    "item": "gtceu:titanium_ingot"
-  },
-  "sequence": [
-    {
-      "type": "woodencog:heated_pressing",
-      "ingredients": [
+    "type": "woodencog:heated_pressing",
+    "ingredients": [
         {
-          "item": "gtceu:titanium_ingot"
+            "ingredient": {
+                "item": "tfc:metal/double_ingot/gold"
+            },
+            "min_temp": 699.6,
+            "max_temp": 3000
         }
-      ],
-      "results": [
+    ],
+    "results": [
         {
-          "item": "gtceu:titanium_ingot",
-          "copyheat": true
+            "item": "tfc:metal/sheet/gold",
+            "temperature": 0,
+            "copy_heat": true,
+            "cooling": 0
         }
-      ]
-    },
-    {
-      "type": "woodencog:heated_pressing",
-      "ingredients": [
+    ]
+}
+```
+
+```Json
+{
+    "type": "woodencog:heated_compacting",
+    "ingredients": [
         {
-          "item": "gtceu:titanium_ingot"
-        }
-      ],
-      "results": [
-        {
-          "item": "gtceu:titanium_ingot",
-          "copyheat": true
-        }
-      ]
-    },
-    {
-      "type": "create:deploying",
-      "ingredients": [
-        {
-          "item": "gtceu:titanium_ingot"
+            "ingredient": {
+                "item": "tfc:metal/ingot/gold"
+            },
+            "min_temp": 932.8,
+            "max_temp": 3000
         },
         {
-          "tag": "minecraft:planks"
-        }
-      ],
-      "results": [
+            "ingredient": {
+                "item": "tfc:metal/ingot/gold"
+            },
+            "min_temp": 932.8,
+            "max_temp": 3000
+        },
         {
-          "item": "gtceu:titanium_ingot"
+            "ingredient": {
+                "item": "tfc:powder/flux"
+            },
+            "min_temp": 0,
+            "max_temp": 0
         }
-      ]
-    }
-  ],
-  "results": [
-    {
-      "item": "gtceu:naquadah_ingot"
-    }
-  ],
-  "loops": 1
+    ],
+    "results": [
+        {
+            "item": "tfc:metal/double_ingot/gold",
+            "temperature": 0,
+            "copy_heat": true,
+            "cooling": 0
+        }
+    ],
+    "heatRequirement": 932.8
 }
 ```
