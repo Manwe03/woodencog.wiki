@@ -168,7 +168,7 @@ Example:
 ```
 Results can be of type food, soup or salad
 Soup and salad nutritional values are dynamicaly calculated
-```
+```Json
 "results": [
     {
       "type": "soup",
