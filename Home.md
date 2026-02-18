@@ -103,7 +103,7 @@ Example:
 }
 ```
 
-#Food Recipes
+### Food Recipes
 ```Json
 {
   "type": "woodencog:heated_mixing",
